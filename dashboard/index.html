@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token Launch Radar</title><link rel="stylesheet" href="app.css"></head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span><h1>Token Launch Radar</h1></div>
+  <p class="sub">Pre-token protocols ranked by implied value — what a token could be worth
+  if it launched at today's record, and how to farm each one before it does.</p>
+  <div id="stats" class="stats"></div>
+  <div id="top3" class="top3"></div>
+  <section class="stripwrap"><h2>Top 10 value ranges</h2><p class="hint">Bar = interquartile range, dot = point estimate. Wide bar, wide uncertainty.</p><div id="strip"></div></section>
+</header>
+<section class="controls">
+  <input id="q" type="search" placeholder="Search protocol, category, chain…">
+  <select id="cat"><option value="">All categories</option></select>
+  <select id="chain"><option value="">All chains</option></select>
+  <select id="conf"><option value="">All tiers</option><option>watchlist</option>
+  <option>early</option><option>speculative</option></select>
+  <label class="chk"><input type="checkbox" id="gainers"> 7d gainers only</label>
+  <span id="count" class="count"></span>
+</section>
+<main>
+  <table><thead><tr>
+  <th data-k="rank">#</th><th data-k="name">Protocol</th>
+  <th data-k="implied_value_usd">Implied value</th><th data-k="tvl_usd">TVL</th>
+  <th data-k="change_7d">7d</th><th data-k="multiple">Multiple</th>
+  <th data-k="chains">Chains</th><th data-k="confidence">Tier</th></tr></thead>
+  <tbody id="rows"></tbody></table>
+  <aside id="detail"><p class="hint">Select a protocol to see its thesis and farm plan.</p></aside>
+</main>
+<section class="method"><h2>How the value is priced</h2><p id="method"></p>
+<p>Tiers: <b class="watchlist">watchlist</b> = the snapshot's own pre-token list, covered in full;
+<b class="early">early</b> = $20M+ TVL below that floor; <b class="speculative">speculative</b> =
+smaller and younger. Protocols whose token already trades are never ranked — they only set the
+comparable multiples. Click any column header to sort.</p></section>
+<section class="method limits"><h2>Where this model is weak</h2><ul>
+<li>Recursive-leverage TVL: the same capital counted in several protocols inflates TVL; the snapshot cannot strip it out, so leveraged categories may be overvalued.</li>
+<li>Launch-expectation TVL: when farming hopes drive deposits, momentum and TVL quality are entangled and the outflow discount only partly corrects it.</li>
+<li>Shadow chains: breadth counts listed chains; a bridge-only deployment with no real activity still earns a small premium.</li>
+<li>No fee data in the snapshot: TVL quality is proxied by 7d outflow, not Fee/TVL.</li></ul></section>
+<footer>Snapshot data: DefiLlama via make.fun sealed snapshot. Implied values are this
+entry's model claim, not a prediction that a token will launch. Not financial advice.</footer>
+<script src="../data.js"></script><script src="app.js"></script>
+</body></html>
